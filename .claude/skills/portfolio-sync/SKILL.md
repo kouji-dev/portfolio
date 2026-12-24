@@ -68,7 +68,9 @@ Then copy both files into `design/`.
 **Keep these production extras** (they're absent from the design on purpose): CV download links
 (`assets/*.pdf`, not `/_blob/` URLs), Google Analytics, SEO/OG meta, self-hosted fonts in
 `assets/fonts/`, header socials (GitHub, LinkedIn, X), real `/blogs` URLs instead of hash
-routes, empty blog list until real posts exist. Mock blog titles stay out.
+routes, the header call to action (`.cta`), the featured Orrery block (`.feat`), row highlights and the clickable
+painting labels (`LABELS` in home.js: update them if the labels move), the larger section titles, the bio before the
+painting on phones, the entrance and home ↔ blog transitions, empty blog list until real posts exist. Mock blog titles stay out.
 
 **The seasonal-skin / event picker** (the `skin-btn` / `skin-sel` select in the design header and its
 `pickSkin` / `skin` state) is for testing only: production ships it hidden (`[data-skin-picker] hidden`) and
