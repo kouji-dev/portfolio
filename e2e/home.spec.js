@@ -131,9 +131,11 @@ test.describe('home', () => {
     await expect(row.locator('> span')).toHaveText(['TotalEnergies', 'senior full-stack AI dev', '2026 — now']);
     await expect(row).toHaveCSS('display', 'grid');
     await expect(page.locator('.rows-work li').last().locator('> span').nth(1)).toHaveText('insurance · developer → team lead');
-    const orr = page.locator('.feat[data-p="orrery"] a.orr');
-    await expect(orr).toHaveText(['Orrery Harness', 'Orrery ADE']);
-    await expect(orr.first()).toHaveAttribute('href', 'https://getorrery.dev');
+    const parts = page.locator('.feat[data-p="orrery"] a.part');
+    await expect(parts).toHaveCount(2);
+    await expect(parts.nth(0)).toHaveAccessibleName('Orrery Harness');
+    await expect(parts.nth(0)).toHaveAttribute('href', 'https://getorrery.dev');
+    await expect(parts.nth(1)).toHaveAccessibleName('Orrery Desktop');
   });
 
   test('writing shows latest posts, or hides when empty', async ({ page }) => {
@@ -351,6 +353,25 @@ test.describe('home', () => {
       await expect(page.locator(`#projects [data-p="${n}"]`)).toBeInViewport();
     }
     await expect(page.locator('.sky .pt')).toHaveAttribute('data-fw', '1'); // no more fireworks
+  });
+
+  test('Orrery block: levels and sessions take turns on screen, stop off screen, and hold still under reduced motion', async ({ page }) => {
+    await page.addInitScript(() => { delete window.WebGL2RenderingContext; });
+    await page.goto('/');
+    const box = page.locator('[data-orrery]');
+    await expect(box).toHaveClass(/is-wait/);
+    await box.scrollIntoViewIfNeeded();
+    await expect(box).toHaveClass(/is-live/);
+    await expect(page.locator('.slab.is-out')).toHaveCount(1);
+    await expect(page.locator('[data-stack-cap]')).toHaveText('[tools] = + your tools', { timeout: 8000 });
+    await expect(page.locator('[data-tw]')).toHaveAttribute('data-tw', '1', { timeout: 8000 });
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(box).not.toHaveClass(/is-live/);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await box.scrollIntoViewIfNeeded();
+    await expect(box).not.toHaveClass(/is-wait|is-live/);
+    await expect(page.locator('.sec.pre')).toHaveCount(0);
   });
 
   test('phones never scroll sideways, with both header buttons and a tooltip open', async ({ page }) => {
