@@ -86,12 +86,15 @@ a:hover .arr,a:focus-visible .arr{transform:translateX(4px)}
 .tagline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
 .tl-short{display:none}
 
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:4px}
-.cta a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.cta-main{padding:0 18px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:500;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.cta-main:hover{color:var(--bg);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(168,85,247,.8)}
-.cta-main:active{transform:none}
-.cta-main:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* how to reach me: a quiet line in the tagline's voice; the AI gradient draws itself under the word you point at */
+.reach{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:-8px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.reach a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.reach svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);transition:color .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.reach span{padding:3px 0;background:linear-gradient(100deg,#ff5d9e,#a855f7 50%,#22d3ee) 0 100%/0 1.5px no-repeat,linear-gradient(var(--ul),var(--ul)) 0 100%/100% 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.reach a:hover,.reach a:focus-visible{color:var(--fg)}
+.reach a:hover span,.reach a:focus-visible span{background-size:100% 1.5px,100% 1px}
+.reach a:hover svg,.reach a:focus-visible svg{color:#a855f7;transform:translateY(-2px)}
+.reach a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 
 /* ---------- sections ---------- */
 .sec{display:flex;flex-direction:column;gap:12px}
@@ -122,26 +125,72 @@ a:hover .arr,a:focus-visible .arr{transform:translateX(4px)}
 .links{display:flex;flex-wrap:wrap;gap:4px 20px}
 .links a{display:inline-flex;align-items:center;min-height:44px}
 
-/* the featured project: Orrery, with its mark at the centre of three orbits (transform-only, so they run on the compositor) */
-.feat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 168px;align-items:center;gap:16px 24px;margin:4px 0 8px;padding:22px 24px;border-radius:18px;border:1px solid var(--btn-bd);overflow:hidden;
-  background:radial-gradient(260px 220px at calc(100% - 108px) 50%,rgba(168,85,247,.16),rgba(168,85,247,0) 100%),var(--btn);transition:border-color .25s}
-.feat:hover,.feat:focus-within{border-color:rgba(168,85,247,.55)}
-.feat-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.6px;line-height:1.15}
-.feat-p{margin:4px 0 0}
-.feat-parts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
-.feat-parts li{display:flex;flex-direction:column;align-items:flex-start;line-height:1.5}
-.feat-parts .orr{min-height:28px}
-.feat-parts .dim{font-size:14px;text-wrap:balance}
-.orbits{position:relative;width:168px;height:168px;display:grid;place-items:center}
-.orbit{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ul);animation:orbit 26s linear infinite paused}
-.orbit:before{content:"";position:absolute;left:50%;top:-1px;width:9px;height:9px;margin:-4px 0 0 -4.5px;border-radius:50%;background:#22d3ee}
-.o2{inset:21px;animation-duration:17s;animation-direction:reverse}.o2:before{background:#ff5d9e}
-.o3{inset:42px;animation-duration:11s}.o3:before{background:#a855f7}
-.orbits.is-live .orbit{animation-play-state:running}
-@keyframes orbit{from{transform:rotate(var(--a,0deg))}to{transform:rotate(calc(var(--a,0deg) + 360deg))}}
-.o1{--a:40deg}.o2{--a:200deg}.o3{--a:300deg}
-@media (max-width:520px){.feat{grid-template-columns:minmax(0,1fr);padding:20px}.orbits{position:absolute;right:-34px;top:-34px;width:150px;height:150px;opacity:.75}.feat-h,.feat-p{padding-right:96px}
-  .feat{background:radial-gradient(200px 180px at calc(100% - 41px) 41px,rgba(168,85,247,.16),rgba(168,85,247,0) 100%),var(--btn)}}
+/* the featured project in Orrery's own look (getorrery.dev, theme "graphite"): dark in both themes, the streak texture on the
+   harness's nine level colours. Transforms and opacity only: about 2% of the main thread, and only while it is on screen */
+.feat{--fg:#f1f1f3;--muted:#a3a4ad;--ul:rgba(255,255,255,.22);position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 8px;padding:12px;border-radius:20px;overflow:hidden;color:var(--fg);border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(360px 240px at 12% -8%,rgba(168,85,247,.30),transparent),radial-gradient(360px 260px at 100% 10%,rgba(34,211,238,.14),transparent),#0a0b11}
+.feat-top{grid-column:1/-1;padding:14px 14px 8px}
+.feat-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:600;letter-spacing:-.045em;line-height:1}
+.feat-p{margin:10px 0 0;color:#c9c9d1;text-wrap:balance}
+.part{display:flex;flex-direction:column;min-width:0;padding:0 14px 14px;border-radius:14px;overflow:hidden;text-decoration:none;background:rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background-color .25s,box-shadow .25s,color .2s}
+.part:hover,.part:focus-visible{color:var(--fg);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(168,85,247,.6)}
+.part:focus-visible{outline:2px solid #c39afc;outline-offset:2px}
+.stage{position:relative;display:block;height:236px;margin:0 -14px}
+.part-h{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
+.part-p{font-size:14px;line-height:1.5;color:#c9c9d1;text-wrap:balance}
+.part .meta{margin-top:6px}
+/* the stack: each slab is a side (level colour under the streaks) and a dark top with a thin tinted edge */
+.stack{--w:176px;position:absolute;left:50%;bottom:34px;width:var(--w);height:calc(var(--w) * .609);margin-left:calc(var(--w) / -2)}
+.slab{position:absolute;inset:0;transform:translateY(calc(var(--i) * -9.5px));transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.slab:before,.slab:after,.slab b{content:"";position:absolute;inset:0}
+.slab:before{clip-path:polygon(0.00% 47.39%,0.21% 45.79%,0.85% 44.31%,1.88% 43.05%,45.42% 1.78%,46.77% 0.83%,48.33% 0.17%,50.00% 0.00%,51.67% 0.17%,53.23% 0.83%,54.58% 1.78%,98.12% 43.05%,99.15% 44.31%,99.79% 45.79%,100.00% 47.39%,100.00% 52.61%,99.79% 54.21%,99.15% 55.69%,98.12% 56.95%,54.58% 98.22%,53.23% 99.17%,51.67% 99.83%,50.00% 100.00%,48.33% 99.83%,46.77% 99.17%,45.42% 98.22%,1.88% 56.95%,0.85% 55.69%,0.21% 54.21%,0.00% 52.61%);background:url(assets/orrery-streaks-sm.webp) calc(var(--i) * -40px) calc(var(--i) * -22px)/420px 210px var(--c);background-blend-mode:overlay}
+.slab:after{clip-path:polygon(0.00% 47.39%,0.21% 45.79%,0.85% 44.31%,1.88% 43.05%,45.42% 1.78%,46.77% 0.83%,48.33% 0.17%,50.00% 0.00%,51.67% 0.17%,53.23% 0.83%,54.58% 1.78%,98.12% 43.05%,99.15% 44.31%,99.79% 45.79%,100.00% 47.39%,99.79% 49.00%,99.15% 50.48%,98.12% 51.74%,54.58% 93.01%,53.23% 93.96%,51.67% 94.61%,50.00% 94.79%,48.33% 94.61%,46.77% 93.96%,45.42% 93.01%,1.88% 51.74%,0.85% 50.48%,0.21% 49.00%);background:color-mix(in srgb,var(--c) 55%,#0d0e14)}
+.slab b{z-index:1;clip-path:polygon(0.00% 47.39%,0.21% 45.79%,0.85% 44.31%,1.88% 43.05%,45.42% 1.78%,46.77% 0.83%,48.33% 0.17%,50.00% 0.00%,51.67% 0.17%,53.23% 0.83%,54.58% 1.78%,98.12% 43.05%,99.15% 44.31%,99.79% 45.79%,100.00% 47.39%,99.79% 49.00%,99.15% 50.48%,98.12% 51.74%,54.58% 93.01%,53.23% 93.96%,51.67% 94.61%,50.00% 94.79%,48.33% 94.61%,46.77% 93.96%,45.42% 93.01%,1.88% 51.74%,0.85% 50.48%,0.21% 49.00%);background:#0d0e14;transform:scale(.985);transform-origin:50% 47.4%;transition:background-color .6s}
+.slab.is-out{transform:translate(-30px,calc(var(--i) * -9.5px + 17px))}
+.slab.is-out b{background:color-mix(in srgb,var(--c) 30%,#0d0e14)}
+/* before it is seen the stack is pulled apart; it closes level by level */
+[data-orrery].is-wait .slab{transform:translateY(calc(var(--i) * -9.5px - var(--i) * 9px - 14px));opacity:0}
+[data-orrery].is-in .slab{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i) * 55ms)}
+[data-orrery].is-live .slab{transition-delay:0s}
+.stack-mark{position:absolute;left:50%;top:47.4%;width:60px;height:60px;transform:translateY(-76px) matrix(.866,.5,-.866,.5,0,0) translate(-50%,-50%);transform-origin:0 0;transition:opacity .5s .5s}
+.stack-mark .om{position:static;display:block;width:100%;height:100%}
+[data-orrery].is-wait .stack-mark{opacity:0}
+.stack-cap{position:absolute;left:14px;right:14px;bottom:8px;text-align:center;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.4;color:#c9c9d1;transition:opacity .25s}
+.stack-cap b{font-weight:500;color:var(--c,#c26cf5)}
+.stack-cap.is-off{opacity:0}
+/* the desktop window */
+.tw{position:absolute;left:14px;right:-26px;top:22px;bottom:14px;display:flex;flex-direction:column;border-radius:10px 0 0 10px;overflow:hidden;background:#0c0d10;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 40px -18px rgba(168,85,247,.55);font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.5;color:#a3a4ad;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.part:hover .tw{transform:translateX(-10px)}
+.tw-bar{display:flex;align-items:center;gap:8px;height:28px;padding:0 36px 0 10px;background:#15161b;box-shadow:inset 0 -1px rgba(255,255,255,.08)}
+.tw-bar .om{width:13px;height:13px;color:#fff;margin:0}
+.tw-tab{color:#e6e6ea}
+.tw-bell{margin-left:auto;padding:0 6px;border-radius:99px;font-size:9.5px;color:#d9a441;box-shadow:inset 0 0 0 1px rgba(217,164,65,.5);opacity:0;transition:opacity .3s}
+.tw[data-tw="1"] .tw-bell{opacity:1;transition-delay:1.5s}
+.tw-body{flex:1;display:flex;min-height:0}
+.tw-rail{flex:none;width:92px;padding:8px 6px;display:flex;flex-direction:column;gap:2px;box-shadow:inset -1px 0 rgba(255,255,255,.08)}
+.tw-rail span{position:relative;padding:2px 4px 2px 15px;border-radius:4px;white-space:nowrap;transition:background-color .3s,color .3s}
+.tw-rail span:before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#3fb6c4}
+.tw-rail .s1:before{background:#d9a441}.tw-rail .s2:before{background:#a855f7}.tw-rail .s3:before{background:#57c98a}
+.tw[data-tw="0"] .s0,.tw[data-tw="1"] .s1,.tw[data-tw="2"] .s2{background:rgba(168,85,247,.2);color:#f1f1f3}
+.tw-term{flex:1;min-width:0;padding:9px 10px}
+.tw-foot{height:24px;padding:0 10px;line-height:24px;font-size:9.5px;white-space:nowrap;background:#15161b;box-shadow:inset 0 1px rgba(255,255,255,.08)}.tw-foot b{font-weight:400;margin-left:6px}.tw-foot b:first-child{margin-left:0}.tw-foot .ok{color:#3fb6c4}.tw-foot .at{color:#d9a441}
+.tw-pane{display:none}
+.tw[data-tw="0"] .p0,.tw[data-tw="1"] .p1,.tw[data-tw="2"] .p2{display:block}
+.ln{display:block;white-space:nowrap;margin-bottom:8px}
+.ln:nth-child(2){color:#f1f1f3}
+.ln u{text-decoration:none;color:#c39afc}.ln b{font-weight:400}.ln .ok{color:#57c98a}.ln .no{color:#e06c7a}.ln .at{color:#d9a441}.ln .vi{color:#a855f7}
+.tw-btns{display:inline-flex;gap:6px}.tw-btns em{font-style:normal;padding:1px 8px;border-radius:5px;color:#d7d7dd;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.tw-btns em:first-child{background:#b082f7;color:#0d0d0f;box-shadow:none}
+[data-orrery].is-live .ln{animation:ln .35s ease-out backwards}
+.ln:nth-child(2){animation-delay:.45s!important}.ln:nth-child(3){animation-delay:1.1s!important}.ln:nth-child(4){animation-delay:1.7s!important}.ln:nth-child(5){animation-delay:2.3s!important}
+@keyframes ln{from{opacity:0;transform:translateY(4px)}}
+/* the mark in motion: the planet swings along the ring (Orrery's "idle"), the gradient staying put; one full orbit under the pointer */
+.om-orb,.om-un{transform-box:view-box;transform-origin:100px 100px}
+[data-orrery].is-live .om-orb{animation:om-idle 4.8s ease-in-out infinite}[data-orrery].is-live .om-un{animation:om-idle 4.8s ease-in-out infinite reverse}
+[data-orrery].is-live .stack-mark .om-orb{animation:om-orbit 7s linear infinite}[data-orrery].is-live .stack-mark .om-un{animation:om-orbit 7s linear infinite reverse}
+@keyframes om-idle{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+@keyframes om-orbit{to{transform:rotate(360deg)}}
+.orr:hover .om{animation:om-orbit .9s cubic-bezier(.5,0,.3,1)}
+@media (max-width:520px){.feat{grid-template-columns:1fr}.feat-h{font-size:34px}.stack{--w:190px}.tw-rail{width:100px}}
 /* a label clicked in the painting: its project flashes once (home.js) */
 .is-found{animation:found 1.8s ease-out}
 .rows-proj li.is-found{border-radius:10px}
@@ -150,8 +199,10 @@ a:hover .arr,a:focus-visible .arr{transform:translateX(4px)}
 @media (hover:hover) and (min-width:1041px){.root[data-place="paris"] .proj-hint{display:block}}
 
 /* product wordmarks */
-.orr{display:inline-flex;align-items:center;gap:6px;vertical-align:-3px;text-decoration:none;color:var(--fg);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15.5px;letter-spacing:-0.01em}
-.orr-o{color:var(--orr)}
+.orr{text-decoration:none;color:var(--fg)}
+.orr-w{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.045em;white-space:nowrap}
+.orr .orr-w{font-size:1.12em}
+.om{display:inline-block;width:.6em;height:.6em;margin:0 .05em 0 .03em;vertical-align:-.035em;overflow:visible;color:var(--fg)}
 .kj{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--fg);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px}
 .kj-dot{width:8px;height:8px;border-radius:50%;background:var(--kj)}
 
@@ -201,8 +252,17 @@ a:hover .arr,a:focus-visible .arr{transform:translateX(4px)}
   @view-transition{navigation:auto}
   .name,.brand{view-transition-name:site-name}
 }
+/* sections below the first screen rise as they are reached, their rows one after the other (home.js adds and lifts .pre) */
+@media (prefers-reduced-motion: no-preference){
+  .sec{transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .sec.pre{opacity:0;transform:translateY(22px)}
+  .sec .rows li{transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .sec.pre .rows li{opacity:0;transform:translateY(10px)}
+  .sec .rows li:nth-child(2){transition-delay:.06s}.sec .rows li:nth-child(3){transition-delay:.12s}.sec .rows li:nth-child(4){transition-delay:.18s}.sec .rows li:nth-child(5){transition-delay:.24s}.sec .rows li:nth-child(6){transition-delay:.3s}
+}
+@media print{.sec.pre,.sec.pre .rows li{opacity:1;transform:none}}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion: reduce){a,.arr,.feat,.cta-main,.rows-proj li:before,.rows [data-row-link]:before{transition:none}.orbit,.is-found{animation:none}.is-found{box-shadow:0 0 0 2px #a855f7}a:hover .arr,a:focus-visible .arr,.cta-main:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){a,.arr,.part,.tw,.slab,.reach svg,.reach span,.rows-proj li:before,.rows [data-row-link]:before{transition:none}.is-found,.orr:hover .om{animation:none}.is-found{box-shadow:0 0 0 2px #a855f7}a:hover .arr,a:focus-visible .arr,.part:hover .tw,.reach a:hover svg,.reach a:focus-visible svg{transform:none}}
 
 /* ---------- small screens: painting moves under the header ---------- */
 @media (max-width: 1040px){

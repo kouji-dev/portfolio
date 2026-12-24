@@ -604,10 +604,52 @@
     row.classList.remove('is-found'); void row.offsetWidth; row.classList.add('is-found');
     setTimeout(function () { row.classList.remove('is-found'); }, 1800);
   }
-  // the featured project's orbits turn only while they can be seen
-  var orbits = document.querySelector('[data-orbits]');
-  if (orbits && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { orbits.classList.toggle('is-live', es[es.length - 1].isIntersecting); }).observe(orbits);
+  /* ---------- Orrery: the harness's levels take turns sliding out, the desktop's sessions take turns ----------
+     Both run on one timer that exists only while the block is on screen, the tab is visible and motion is welcome. */
+  (function () {
+    var box = document.querySelector('[data-orrery]');
+    if (!box || !('IntersectionObserver' in window) || reduced()) return;
+    var slabs = [].slice.call(box.querySelectorAll('.slab')), cap = box.querySelector('[data-stack-cap]'), tw = box.querySelector('[data-tw]');
+    // bottom to top, as on getorrery.dev: the key, and what goes in its place
+    var LEVELS = [['[providers]', 'ollama · qwen3'], ['[tools]', '+ your tools'], ['[context]', 'repo map'], ['[memory]', 'your memory'], ['[permissions]', 'allow pnpm test'],
+      ['[commands]', '/ship'], ['[ui]', 'your phone client'], ['[orchestration]', 'planner + reviewer'], ['driver', 'your own driver']];
+    var n = -1, beat = 0, timer = null, capT, on = false;
+    var step = function () {
+      n = (n + 1) % 9;
+      slabs.forEach(function (s, i) { s.classList.toggle('is-out', i === n); });
+      cap.classList.add('is-off');
+      clearTimeout(capT);
+      capT = setTimeout(function () {
+        cap.style.setProperty('--c', slabs[n].style.getPropertyValue('--c'));
+        cap.innerHTML = '<b>' + LEVELS[n][0] + '</b> = ' + LEVELS[n][1];
+        cap.classList.remove('is-off');
+      }, 260);
+      // a session stays for two levels: long enough to read its five lines
+      if (beat++ % 2 === 0 && beat > 1) tw.setAttribute('data-tw', (+tw.getAttribute('data-tw') + 1) % 3);
+    };
+    var sync = function () {
+      var run = on && !document.hidden;
+      if (run === !!timer) return;
+      box.classList.toggle('is-live', run && box.classList.contains('is-in'));
+      if (!run) { clearTimeout(timer); clearInterval(timer); timer = null; return; }
+      if (!box.classList.contains('is-in')) { // first sight: the stack closes, then the levels start
+        box.classList.remove('is-wait'); box.classList.add('is-in');
+        timer = setTimeout(function () { box.classList.add('is-live'); step(); timer = setInterval(step, 2400); }, 1500);
+      } else timer = setInterval(step, 2400);
+    };
+    box.classList.add('is-wait');
+    new IntersectionObserver(function (es) { on = es[es.length - 1].isIntersecting; sync(); }, { threshold: .25 }).observe(box);
+    document.addEventListener('visibilitychange', sync);
+  })();
+
+  /* ---------- sections below the first screen rise once, as they are reached ---------- */
+  if ('IntersectionObserver' in window && !reduced()) {
+    var rise = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); rise.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    [].forEach.call(document.querySelectorAll('.sec'), function (s) {
+      if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('pre'); rise.observe(s); }
+    });
   }
 
   /* ---------- cursor trail ---------- */
