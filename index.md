@@ -10,27 +10,26 @@ I build with agents: skills, MCP servers, evals and benchmarks, then review ever
 
 ## Now
 
-- Building [Orrery](https://getorrery.dev), an agent harness you shape at every level, and a desktop app for every agent
+- Building [Orrery](https://getorrery.dev), an agent harness you shape at every level
 - Building the design system at TotalEnergies — Figma to accessible Angular, automated by agents
 - Maintaining [kouji/ui](https://ui.kouji.dev), 60+ accessible Angular components
 
 ## Work
 
-| Company | What · role | Years |
-|---|---|---|
-| TotalEnergies | Senior full-stack AI dev | 2026 — now |
-| Amundi ITS | Low-code platform · senior full-stack & AI dev | 2023 — 2026 |
-| Société Générale | Internal portal · senior Java developer | 2023 |
-| Colas | CRM · full-stack dev | 2023 |
-| gloody.co | HR SaaS · full-stack dev | 2022 |
-| SCOR | Insurance · developer → team lead | 2019 — 2022 |
+| Company | Role | Years | What came of it |
+|---|---|---|---|
+| TotalEnergies | Senior full-stack AI dev | 2026 — now | Building the group’s accessible Angular library, with agents that turn Figma into code and migrate the apps using it. |
+| Amundi ITS | Senior full-stack & AI dev | 2023 — 2026 | Built a web designer from scratch: describe a screen, an AI agent scaffolds it. Then a platform that benchmarks coding agents. |
+| Société Générale | Senior Java dev | 2023 | Extracted a standalone KYC service from a legacy system, reusable across the organization. |
+| Colas | Full-stack dev | 2023 | Built a CRM from scratch, deployed across 55 countries, to replace a Power Apps tool. |
+| gloody.co | Full-stack dev | 2022 | Owned the front-end architecture of an HR suite, including a fast calendar for dense schedules. |
+| SCOR | Developer → project lead | 2019 — 2022 | Grew into leading the project: an app that turns large natural-catastrophe loss files into risk assessments. |
 
 ## Projects
 
 | Project | What | Stack |
 |---|---|---|
-| [Orrery Harness](https://getorrery.dev) | Agent harness in Rust you shape at every level, down to the loop | Rust · Ratatui · AG-UI · MCP |
-| [Orrery Desktop](https://getorrery.dev/desktop.html) | Every agent, one window: a terminal for your agents | Rust · native shell |
+| [Orrery](https://getorrery.dev) | Agent harness in Rust that you shape at every level, down to the loop. Also a [desktop app](https://getorrery.dev/desktop.html) | Rust · Ratatui · AG-UI · MCP |
 | [kouji/ui](https://ui.kouji.dev) | Angular design system | 60+ components |
 | [Vortex](https://github.com/kouji-dev/vortex) | Enterprise LLM gateway | Node.js · Hono · Drizzle · Angular 22 |
 | [Pages](https://github.com/kouji-dev/pages) | Jira + Confluence in one | Python · FastAPI · Angular 20 |

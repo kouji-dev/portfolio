@@ -107,7 +107,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body data-page="home">
-<!-- Orrery's mark (the Monogram: an O whose planet breaks out of it), drawn once and reused; in the wordmark it stands for the O -->
+<!-- Orrery's mark (the Monogram: an O whose planet breaks out of it), drawn once and reused -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="orr-g" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="170" y2="170"><stop offset="0" stop-color="#ff5d9e"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d6af8"/></linearGradient>
   <mask id="orr-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><circle cx="139.6" cy="60.4" r="26" fill="#000"/></mask>
@@ -178,7 +178,7 @@
     <section id="now" class="sec" aria-labelledby="now-h">
       <h2 id="now-h" class="sec-h">Now</h2>
       <ul class="now">
-        <li>Building <a href="https://getorrery.dev" aria-label="Orrery" class="orr"><span class="orr-w"><svg class="om"><use href="#orr-logo"/></svg>rrery</span></a>, an agent harness you shape at every level, and a desktop app for every agent</li>
+        <li>Building <a href="https://getorrery.dev" class="orr"><svg class="om" aria-hidden="true"><use href="#orr-logo"/></svg>Orrery</a>, an agent harness you shape at every level</li>
         <li>Building the design system at TotalEnergies — Figma to accessible Angular, automated by agents</li>
         <li>Maintaining <a href="https://ui.kouji.dev" class="kj"><span aria-hidden="true" class="kj-dot"></span>kouji/ui</a>, 60+ accessible Angular components</li>
       </ul>
@@ -187,12 +187,12 @@
     <section id="work" class="sec" aria-labelledby="work-h">
       <h2 id="work-h" class="sec-h">Work</h2>
       <ul class="rows rows-work">
-        <li><span>TotalEnergies</span><span class="dim">senior full-stack AI dev</span><span class="meta">2026 — now</span></li>
-        <li><span>Amundi ITS</span><span class="dim">low-code platform · senior full-stack &amp; AI dev</span><span class="meta">2023 — 2026</span></li>
-        <li><span>Société Générale</span><span class="dim">internal portal · senior Java developer</span><span class="meta">2023</span></li>
-        <li><span>Colas</span><span class="dim">CRM · full-stack dev</span><span class="meta">2023</span></li>
-        <li><span>gloody.co</span><span class="dim">HR SaaS · full-stack dev</span><span class="meta">2022</span></li>
-        <li><span>SCOR</span><span class="dim">insurance · developer → team lead</span><span class="meta">2019 — 2022</span></li>
+        <li><span>TotalEnergies</span><span class="dim">senior full-stack AI dev</span><span class="meta">2026 — now</span><p>Building the group’s <strong>accessible Angular library</strong>, with agents that turn Figma into code and migrate the apps using it.</p></li>
+        <li><span>Amundi ITS</span><span class="dim">senior full-stack &amp; AI dev</span><span class="meta">2023 — 2026</span><p>Built a web designer from scratch: <strong>describe a screen, an AI agent scaffolds it</strong>. Then a platform that benchmarks coding agents.</p></li>
+        <li><span>Société Générale</span><span class="dim">senior Java dev</span><span class="meta">2023</span><p>Extracted a <strong>standalone KYC service</strong> from a legacy system, reusable across the organization.</p></li>
+        <li><span>Colas</span><span class="dim">full-stack dev</span><span class="meta">2023</span><p>Built a CRM from scratch, <strong>deployed across 55 countries</strong>, to replace a Power Apps tool.</p></li>
+        <li><span>gloody.co</span><span class="dim">full-stack dev</span><span class="meta">2022</span><p>Owned the front-end architecture of an HR suite, including a <strong>fast calendar</strong> for dense schedules.</p></li>
+        <li><span>SCOR</span><span class="dim">developer → project lead</span><span class="meta">2019 — 2022</span><p>Grew into <strong>leading the project</strong>: an app that turns large natural-catastrophe loss files into risk assessments.</p></li>
       </ul>
     </section>
 
@@ -216,25 +216,14 @@
 
     <section id="projects" class="sec" aria-labelledby="proj-h">
       <h2 id="proj-h" class="sec-h">Projects</h2>
-      <!-- the main project, in Orrery's own look (getorrery.dev): always dark. Harness: the nine levels as a stack, one sliding out at a time;
-           Desktop: a small window whose sessions take turns. home.js moves both, only while they are on screen -->
+      <!-- the main project: its mark (the Monogram) moves only while on screen (home.js .is-live) -->
       <div class="feat" data-p="orrery" data-orrery>
-        <div class="feat-top">
-          <h3 class="feat-h" aria-label="Orrery"><span aria-hidden="true" class="orr-w"><svg class="om om-live" viewBox="26 26 148 148"><g class="om-orb"><g mask="url(#orr-m)"><circle class="om-un" cx="100" cy="100" r="56" fill="none" stroke="url(#orr-g)" stroke-width="32"/></g><circle cx="139.6" cy="60.4" r="16" fill="#fff"/></g></svg>rrery</span></h3>
-          <p class="feat-p">An agent harness you shape at every level, and a desktop app for every agent.</p>
+        <svg class="om om-live" aria-hidden="true" viewBox="26 26 148 148"><g class="om-orb"><g mask="url(#orr-m)"><circle class="om-un" cx="100" cy="100" r="56" fill="none" stroke="url(#orr-g)" stroke-width="32"/></g><circle cx="139.6" cy="60.4" r="16" fill="currentColor"/></g></svg>
+        <div>
+          <h3 class="feat-h"><a href="https://getorrery.dev">Orrery <span class="arr" aria-hidden="true">→</span></a></h3>
+          <p>An agent harness in Rust that you shape at every level, down to the loop.</p>
+          <p class="dim">Also a <a href="https://getorrery.dev/desktop.html">desktop app</a>.</p>
         </div>
-        <a class="part" href="https://getorrery.dev" aria-label="Orrery Harness">
-          <span class="stage" aria-hidden="true"><span class="stack" data-stack><i class="slab" style="--i:0;--c:#ff5d9e"><b></b></i><i class="slab" style="--i:1;--c:#c26cf5"><b></b></i><i class="slab" style="--i:2;--c:#8b6cf8"><b></b></i><i class="slab" style="--i:3;--c:#6d6af8"><b></b></i><i class="slab" style="--i:4;--c:#d9a441"><b></b></i><i class="slab" style="--i:5;--c:#57c98a"><b></b></i><i class="slab" style="--i:6;--c:#3fb6c4"><b></b></i><i class="slab" style="--i:7;--c:#22d3ee"><b></b></i><i class="slab" style="--i:8;--c:#ff8a5c"><b></b></i><span class="stack-mark"><svg class="om om-live" viewBox="26 26 148 148"><g class="om-orb"><g mask="url(#orr-m)"><circle class="om-un" cx="100" cy="100" r="56" fill="none" stroke="url(#orr-g)" stroke-width="32"/></g><circle cx="139.6" cy="60.4" r="16" fill="#fff"/></g></svg></span></span><span class="stack-cap" data-stack-cap><b>[tools]</b> = + your tools</span></span>
-          <span class="part-h">Harness <span class="arr" aria-hidden="true">→</span></span>
-          <span class="part-p">Shape every level, down to the loop.</span>
-          <span class="meta">Rust · Ratatui · AG-UI · MCP</span>
-        </a>
-        <a class="part" href="https://getorrery.dev/desktop.html" aria-label="Orrery Desktop">
-          <span class="stage" aria-hidden="true"><span class="tw" data-tw="0"><span class="tw-bar"><svg class="om"><use href="#orr-logo"/></svg><span class="tw-tab">payments</span><span class="tw-bell">needs you</span></span><span class="tw-body"><span class="tw-rail"><span class="s0">stripe-retry</span><span class="s1">api-client</span><span class="s2">review</span><span class="s3">docs-site</span></span><span class="tw-term"><span class="tw-pane p0"><span class="ln"><u>$</u> claude</span><span class="ln"><u>›</u> retry failed webhooks</span><span class="ln"><b class="ok">●</b> Read stripe.ts</span><span class="ln"><b class="ok">●</b> Update retry.ts <b class="ok">+34</b> <b class="no">−6</b></span><span class="ln"><b class="ok">✓</b> 6 tests passed</span></span><span class="tw-pane p1"><span class="ln"><u>$</u> codex</span><span class="ln"><u>›</u> split the api client</span><span class="ln"><b class="ok">●</b> Read client.ts</span><span class="ln"><b class="at">●</b> run pnpm install?</span><span class="ln"><span class="tw-btns"><em>Allow</em><em>Deny</em></span></span></span><span class="tw-pane p2"><span class="ln"><u>$</u> orrery</span><span class="ln"><u>›</u> review the diff</span><span class="ln"><b class="vi">●</b> reviewer · fresh context</span><span class="ln"><b class="ok">●</b> git.diff · 3 files</span><span class="ln"><b class="ok">✓</b> ready to ship</span></span></span></span><span class="tw-foot"><b class="ok">●</b> 3 running <b class="at">●</b> 1 needs you</span></span></span>
-          <span class="part-h">Desktop <span class="arr" aria-hidden="true">→</span></span>
-          <span class="part-p">Every agent, one window.</span>
-          <span class="meta">Rust · native shell</span>
-        </a>
       </div>
       <ul class="rows rows-proj">
         <li data-p="kouji"><span><a href="https://ui.kouji.dev" class="kj"><span aria-hidden="true" class="kj-dot"></span>kouji/ui</a> <span class="dim">— Angular design system</span></span><span class="meta">60+ components</span></li>

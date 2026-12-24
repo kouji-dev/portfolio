@@ -130,12 +130,12 @@ test.describe('home', () => {
     const row = page.locator('.rows-work li').first();
     await expect(row.locator('> span')).toHaveText(['TotalEnergies', 'senior full-stack AI dev', '2026 — now']);
     await expect(row).toHaveCSS('display', 'grid');
-    await expect(page.locator('.rows-work li').last().locator('> span').nth(1)).toHaveText('insurance · developer → team lead');
-    const parts = page.locator('.feat[data-p="orrery"] a.part');
-    await expect(parts).toHaveCount(2);
-    await expect(parts.nth(0)).toHaveAccessibleName('Orrery Harness');
-    await expect(parts.nth(0)).toHaveAttribute('href', 'https://getorrery.dev');
-    await expect(parts.nth(1)).toHaveAccessibleName('Orrery Desktop');
+    await expect(page.locator('.rows-work li').last().locator('> span').nth(1)).toHaveText('developer → project lead');
+    await expect(page.locator('.rows-work li p')).toHaveCount(6);
+    const links = page.locator('.feat[data-p="orrery"] a');
+    await expect(links.nth(0)).toHaveAccessibleName('Orrery');
+    await expect(links.nth(0)).toHaveAttribute('href', 'https://getorrery.dev');
+    await expect(links.nth(1)).toHaveAccessibleName('desktop app');
   });
 
   test('writing shows latest posts, or hides when empty', async ({ page }) => {
@@ -355,22 +355,20 @@ test.describe('home', () => {
     await expect(page.locator('.sky .pt')).toHaveAttribute('data-fw', '1'); // no more fireworks
   });
 
-  test('Orrery block: levels and sessions take turns on screen, stop off screen, and hold still under reduced motion', async ({ page }) => {
+  test('the Orrery mark moves on screen only, and holds still under reduced motion', async ({ page }) => {
     await page.addInitScript(() => { delete window.WebGL2RenderingContext; });
     await page.goto('/');
     const box = page.locator('[data-orrery]');
-    await expect(box).toHaveClass(/is-wait/);
+    await expect(box).not.toHaveClass(/is-live/);
     await box.scrollIntoViewIfNeeded();
     await expect(box).toHaveClass(/is-live/);
-    await expect(page.locator('.slab.is-out')).toHaveCount(1);
-    await expect(page.locator('[data-stack-cap]')).toHaveText('[tools] = + your tools', { timeout: 8000 });
-    await expect(page.locator('[data-tw]')).toHaveAttribute('data-tw', '1', { timeout: 8000 });
+    await expect(box.locator('.om-orb')).toHaveCSS('animation-name', 'om-idle');
     await page.evaluate(() => scrollTo(0, 0));
     await expect(box).not.toHaveClass(/is-live/);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await box.scrollIntoViewIfNeeded();
-    await expect(box).not.toHaveClass(/is-wait|is-live/);
+    await expect(box.locator('.om-orb')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.sec.pre')).toHaveCount(0);
   });
 

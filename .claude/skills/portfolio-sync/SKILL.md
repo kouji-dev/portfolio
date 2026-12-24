@@ -68,8 +68,8 @@ Then copy both files into `design/`.
 **Keep these production extras** (they're absent from the design on purpose): CV download links
 (`assets/*.pdf`, not `/_blob/` URLs), Google Analytics, SEO/OG meta, self-hosted fonts in
 `assets/fonts/`, header socials (GitHub, LinkedIn, X), real `/blogs` URLs instead of hash
-routes, the contact line under the tagline (`.reach`), the featured Orrery block (`.feat`, drawn from the brand and landing page
-in `kouji-dev/orrery`: the Monogram mark, the nine level colours, Harness and Desktop), the sections rising on scroll, row highlights and the clickable
+routes, the contact line under the tagline (`.reach`), the featured Orrery block (`.feat`: the Monogram mark
+from `kouji-dev/orrery`, one line, the desktop app in passing), the work timeline with one outcome per job (facts from `cv-source/`), the sections rising on scroll, row highlights and the clickable
 painting labels (`LABELS` in home.js: update them if the labels move), the larger section titles, the bio before the
 painting on phones, the entrance and home ↔ blog transitions, empty blog list until real posts exist. Mock blog titles stay out.
 
