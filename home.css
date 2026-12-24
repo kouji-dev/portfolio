@@ -15,13 +15,15 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg)}
 .root{min-height:100vh;box-sizing:border-box;background:var(--bgimg);color:var(--fg);font-family:'Sora',sans-serif;font-size:15px;line-height:1.7;padding:clamp(48px,9vw,112px) 20px 64px;transition:background-color .5s,color .5s}
-a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ul);text-underline-offset:3px}
-a:hover{color:var(--accent);text-decoration-color:#a855f7}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ul);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s,text-underline-offset .2s}
+a:hover{color:var(--accent);text-decoration-color:#a855f7;text-underline-offset:5px}
+.arr{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+a:hover .arr,a:focus-visible .arr{transform:translateX(4px)}
 .mono{font-family:'JetBrains Mono',monospace}
 
 /* ---------- layout: text column + sticky painting ---------- */
 .wrap{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:56px 80px}
-.col{flex:1 1 520px;max-width:600px;min-width:0;display:flex;flex-direction:column;gap:52px}
+.col{flex:1 1 520px;max-width:600px;min-width:0;display:flex;flex-direction:column;gap:56px}
 .sky{position:sticky;top:10vh;height:80vh;min-height:560px;cursor:pointer;flex:1 1 380px;max-width:520px;min-width:0;overflow:hidden;border-radius:22px;border:1px solid var(--panel-bd);background:var(--panel);box-shadow:var(--panel-sh);transition:background-color .9s,box-shadow .9s;touch-action:pan-y pinch-zoom}
 .sky-inner{position:relative;width:100%;height:100%;opacity:0;transition:opacity .6s ease}
 .sky-inner.is-in{opacity:1}
@@ -84,9 +86,16 @@ a:hover{color:var(--accent);text-decoration-color:#a855f7}
 .tagline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted)}
 .tl-short{display:none}
 
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:4px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.cta-main{padding:0 18px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:500;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cta-main:hover{color:var(--bg);transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(168,85,247,.8)}
+.cta-main:active{transform:none}
+.cta-main:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
 /* ---------- sections ---------- */
 .sec{display:flex;flex-direction:column;gap:12px}
-.sec-h{margin:0;font-size:15px;font-weight:500;color:var(--muted)}
+.sec-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;letter-spacing:-0.4px;line-height:1.25;color:var(--fg)}
 .sec-p{margin:0}
 .now{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px}
 .rows{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
@@ -94,14 +103,51 @@ a:hover{color:var(--accent);text-decoration-color:#a855f7}
 .rows-proj li{align-items:baseline;flex-wrap:nowrap}
 /* work: company | what · role | years, on every screen width */
 .rows-proj li > span:last-child{white-space:nowrap;flex-shrink:0}
-.rows-work li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+.rows-work li{display:grid;grid-template-columns:136px minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
 .rows-work .meta{white-space:nowrap;text-align:right}
-@media (max-width:520px){.rows-work li{grid-template-columns:96px minmax(0,1fr) auto;column-gap:12px}}
+/* phones: company and years on one line, the role under them */
+@media (max-width:520px){.rows-work li{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.rows-work li > .dim{grid-area:2/1/3/3}}
+/* rows with a link: the whole row is the target, and it lights up under the pointer or the keyboard */
+.rows-proj li,.rows [data-row-link]{position:relative}
+.rows-proj li:before,.rows [data-row-link]:before{content:"";position:absolute;inset:0 -12px;border-radius:10px;background:var(--btn);box-shadow:inset 0 0 0 1px var(--btn-bd);opacity:0;transition:opacity .2s;pointer-events:none}
+.rows-proj li > *,.rows [data-row-link] > *{position:relative}
+.rows-proj li > span:first-child,.rows [data-row-link] > a{position:static}
+.rows-proj li a:after,.rows [data-row-link] a:after{content:"";position:absolute;inset:0 -12px;border-radius:10px;z-index:1}
+.rows-proj li:hover:before,.rows-proj li:focus-within:before,.rows [data-row-link]:hover:before,.rows [data-row-link]:focus-within:before{opacity:1}
+.rows-proj a:focus-visible,.rows [data-row-link] a:focus-visible{outline:none}
+.rows-proj a:focus-visible:after,.rows [data-row-link] a:focus-visible:after{outline:2px solid var(--accent)}
 .dim{color:var(--muted)}
 .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
-.more{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.more{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:'JetBrains Mono',monospace;font-size:12.5px}
 .links{display:flex;flex-wrap:wrap;gap:4px 20px}
 .links a{display:inline-flex;align-items:center;min-height:44px}
+
+/* the featured project: Orrery, with its mark at the centre of three orbits (transform-only, so they run on the compositor) */
+.feat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 168px;align-items:center;gap:16px 24px;margin:4px 0 8px;padding:22px 24px;border-radius:18px;border:1px solid var(--btn-bd);overflow:hidden;
+  background:radial-gradient(260px 220px at calc(100% - 108px) 50%,rgba(168,85,247,.16),rgba(168,85,247,0) 100%),var(--btn);transition:border-color .25s}
+.feat:hover,.feat:focus-within{border-color:rgba(168,85,247,.55)}
+.feat-h{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:-0.6px;line-height:1.15}
+.feat-p{margin:4px 0 0}
+.feat-parts{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.feat-parts li{display:flex;flex-direction:column;align-items:flex-start;line-height:1.5}
+.feat-parts .orr{min-height:28px}
+.feat-parts .dim{font-size:14px;text-wrap:balance}
+.orbits{position:relative;width:168px;height:168px;display:grid;place-items:center}
+.orbit{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ul);animation:orbit 26s linear infinite paused}
+.orbit:before{content:"";position:absolute;left:50%;top:-1px;width:9px;height:9px;margin:-4px 0 0 -4.5px;border-radius:50%;background:#22d3ee}
+.o2{inset:21px;animation-duration:17s;animation-direction:reverse}.o2:before{background:#ff5d9e}
+.o3{inset:42px;animation-duration:11s}.o3:before{background:#a855f7}
+.orbits.is-live .orbit{animation-play-state:running}
+@keyframes orbit{from{transform:rotate(var(--a,0deg))}to{transform:rotate(calc(var(--a,0deg) + 360deg))}}
+.o1{--a:40deg}.o2{--a:200deg}.o3{--a:300deg}
+@media (max-width:520px){.feat{grid-template-columns:minmax(0,1fr);padding:20px}.orbits{position:absolute;right:-34px;top:-34px;width:150px;height:150px;opacity:.75}.feat-h,.feat-p{padding-right:96px}
+  .feat{background:radial-gradient(200px 180px at calc(100% - 41px) 41px,rgba(168,85,247,.16),rgba(168,85,247,0) 100%),var(--btn)}}
+/* a label clicked in the painting: its project flashes once (home.js) */
+.is-found{animation:found 1.8s ease-out}
+.rows-proj li.is-found{border-radius:10px}
+@keyframes found{0%,45%{box-shadow:0 0 0 2px #a855f7}100%{box-shadow:0 0 0 2px rgba(168,85,247,0)}}
+.proj-hint{display:none;margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+@media (hover:hover) and (min-width:1041px){.root[data-place="paris"] .proj-hint{display:block}}
 
 /* product wordmarks */
 .orr{display:inline-flex;align-items:center;gap:6px;vertical-align:-3px;text-decoration:none;color:var(--fg);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15.5px;letter-spacing:-0.01em}
@@ -141,22 +187,40 @@ a:hover{color:var(--accent);text-decoration-color:#a855f7}
 .kj-skills{font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;text-decoration:none}.kj-skills{transition:transform .2s}.kj-skills:hover{transform:translateY(-1px)}.kj-skills:hover .ai-tip,.kj-skills:focus-visible .ai-tip{opacity:1;transform:none}.kj-skills:focus-visible{outline:none}
 .tokens .tk{border-radius:3px;transition:background-color .25s}
 .tokens:hover .tk0{background:rgba(255,93,158,.10)}.tokens:hover .tk1{background:rgba(168,85,247,.10)}.tokens:hover .tk2{background:rgba(34,211,238,.10)}
-.rows-proj li[data-p]{cursor:default;transition:color .2s}
 .rows-proj li[data-p]:hover > span:last-child{color:var(--fg)}
 .ai-trail{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:50;background:linear-gradient(135deg,#ff5d9e,#a855f7,#22d3ee);opacity:0;transition:opacity .3s}
 @media (prefers-reduced-motion: reduce){.tokens .tk{transition:none}}
 .foot{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.foot a{display:inline-block;padding:6px 0}
+
+/* ---------- entrance: once, on load. fill "backwards" leaves no transform behind (a leftover one would trap the tooltips) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  html:not(.no-enter) .col > *{animation:enter .55s cubic-bezier(.2,.7,.2,1) backwards}
+  .col > :nth-child(2){animation-delay:.07s!important}.col > :nth-child(3){animation-delay:.14s!important}.col > :nth-child(4){animation-delay:.21s!important}.col > :nth-child(n+5){animation-delay:.28s!important}
+  /* home ↔ blog: a cross-fade, the name gliding between the two headers */
+  @view-transition{navigation:auto}
+  .name,.brand{view-transition-name:site-name}
+}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion: reduce){a,.arr,.feat,.cta-main,.rows-proj li:before,.rows [data-row-link]:before{transition:none}.orbit,.is-found{animation:none}.is-found{box-shadow:0 0 0 2px #a855f7}a:hover .arr,a:focus-visible .arr,.cta-main:hover{transform:none}}
 
 /* ---------- small screens: painting moves under the header ---------- */
-@media (max-width: 960px){
+@media (max-width: 1040px){
   .rows-proj li{flex-direction:column;align-items:flex-start;gap:2px}
+  /* the tooltips start at the edge of their line, not at their chip: from the chip they ran past the screen and the page scrolled sideways */
+  .tagline,.head-id{position:relative}
+  .tagline .ai-chip,.kj-skills{position:static}
+  .kj-skills:hover{transform:none}
+  .ai-tip{max-width:min(280px,calc(100vw - 40px));box-sizing:border-box}
   .tagline{flex-wrap:nowrap;gap:10px;white-space:nowrap}
   .tagline .tl-full{display:none}
   .tagline .tl-short{display:inline}
   .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:44px}
   .wrap > .col{display:contents}
   .wrap > .col > *{order:2;width:100%;max-width:600px;margin-inline:auto}
-  .wrap > .col > header{order:0}
+  /* the bio comes before the painting, so the first screen says who this is */
+  .wrap > .col > header,.wrap > .col > #about{order:0}
+  .wrap > .col > :nth-child(n){animation-delay:0s!important}
   /* same 520×720 frame as desktop so the slice never crops the sun or the fountain */
-  .sky{order:1;position:relative;top:0;width:100%;max-width:440px;margin-inline:auto;height:auto;min-height:0;aspect-ratio:520/720;flex:none}
+  .sky{order:1;position:relative;top:0;width:min(100%,440px,calc(60svh * 520 / 720));max-width:none;margin-inline:auto;height:auto;min-height:0;aspect-ratio:520/720;flex:none}
 }

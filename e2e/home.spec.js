@@ -115,7 +115,7 @@ test.describe('home', () => {
       await expect(page.locator('#' + id)).toBeVisible();
     }
     await expect(page.locator('#work .rows li')).toHaveCount(6);
-    await expect(page.locator('#projects .rows li')).toHaveCount(6);
+    await expect(page.locator('#projects .rows li')).toHaveCount(4);
     await expect(page.locator('#contact a[download][href*="cv-fr-short"]')).toBeVisible();
   });
 
@@ -131,7 +131,7 @@ test.describe('home', () => {
     await expect(row.locator('> span')).toHaveText(['TotalEnergies', 'senior full-stack AI dev', '2026 — now']);
     await expect(row).toHaveCSS('display', 'grid');
     await expect(page.locator('.rows-work li').last().locator('> span').nth(1)).toHaveText('insurance · developer → team lead');
-    const orr = page.locator('.rows-proj li a.orr');
+    const orr = page.locator('.feat[data-p="orrery"] a.orr');
     await expect(orr).toHaveText(['Orrery Harness', 'Orrery ADE']);
     await expect(orr.first()).toHaveAttribute('href', 'https://getorrery.dev');
   });
@@ -328,6 +328,49 @@ test.describe('home', () => {
     await page.locator('.tagline .ai-chip').focus();
     await expect(page.locator('#ai-tip')).toHaveCSS('opacity', '1');
     await expect(page.locator('.ai-trail')).toHaveCount(7);
+  });
+
+  test('a click on a label in the painting shows its project; a faded label is just painting', async ({ page }) => {
+    await page.addInitScript(() => { delete window.WebGL2RenderingContext; });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.sky .pt .lab-vortex')).toBeAttached();
+    const clickLabel = async (n) => {
+      const b = await page.locator(`.sky .pt .lab-${n} rect`).boundingBox();
+      await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    };
+    const pin = (o) => page.addStyleTag({ content: `.pt .lab{animation:none!important;transition:none!important;opacity:${o}!important}` });
+    await pin(0);
+    await clickLabel('vortex');
+    await expect(page.locator('.sky .pt')).toHaveAttribute('data-fw', '1');
+    await expect(page.locator('.is-found')).toHaveCount(0);
+    await pin(1);
+    for (const n of ['vortex', 'orrery', 'kouji', 'pages']) {
+      await clickLabel(n);
+      await expect(page.locator(`#projects [data-p="${n}"]`)).toHaveClass(/is-found/);
+      await expect(page.locator(`#projects [data-p="${n}"]`)).toBeInViewport();
+    }
+    await expect(page.locator('.sky .pt')).toHaveAttribute('data-fw', '1'); // no more fireworks
+  });
+
+  test('phones never scroll sideways, with both header buttons and a tooltip open', async ({ page }) => {
+    for (const width of [320, 360, 390, 430, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/');
+      await page.evaluate(() => { document.querySelector('[data-skin-picker]').hidden = true; document.querySelector('[data-place-toggle]').hidden = false; });
+      await page.locator('.tagline .ai-chip').focus();
+      await expect(page.locator('#ai-tip')).toHaveCSS('opacity', '1');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `at ${width}px`).toBe(width);
+    }
+  });
+
+  test('when the 3D fails to load, the SVG painting gets the sky clock: at night the sun is below the horizon', async ({ page }) => {
+    await at(page, '2026-12-24T23:00:00+01:00');
+    await page.route(/three\.module/, (r) => r.abort());
+    await page.goto('/');
+    const sun = page.locator('.sky svg .cel-sun').first();
+    await expect(sun).toBeAttached({ timeout: 30000 });
+    await expect.poll(() => sun.evaluate((e) => getComputedStyle(e).getPropertyValue('--suny'))).toBe('1100px');
   });
 
   test('painting loads after the page, fonts are self-hosted, GA waits', async ({ page }) => {

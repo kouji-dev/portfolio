@@ -328,6 +328,8 @@
     skyEl.addEventListener('click', function (e) {
       if (!pt()) return;
       if (place === 'atlas') { if (atlasGl) atlasGl.poke({ day: snap().sk.name === 'day' }); return; }
+      var hit = labelAt(e.clientX, e.clientY);
+      if (hit) { showProject(hit); return; }
       var k = snap(), name = k.sk.name, key = k.event || k.season || '', S = (window.SKY_SK && window.SKY_SK.shapes) || {};
       var list = S[key] || S[''] || ['smiley'], ix = shapeIx[key] || 0; shapeIx[key] = ix + 1;
       var shape = list[ix % list.length]; if (shape === 'year') shape = 'y' + k.year;
@@ -365,6 +367,7 @@
     // beside the painting, as in the design: the second painting's canvas and the frozen picture washed away on a switch
     inner.insertAdjacentHTML('beforeend', '<canvas class="pt3d-atlas" aria-hidden="true"></canvas><canvas class="pt-snap" aria-hidden="true"></canvas>');
     bindHooks(pt());
+    lastVars = {}; // new elements: none of the sky-clock variables are on them yet
   }
   function mountSky(three) {
     var inner = skyEl.querySelector('[data-sky-inner]');
@@ -569,13 +572,42 @@
   if (placeBtn) placeBtn.addEventListener('click', togglePlace);
 
   // hovered / focused project → its label in the painting
-  var projects = document.querySelector('.rows-proj');
+  var projects = document.getElementById('projects');
   if (projects) {
-    var focus = function (e) { var li = e.target.closest && e.target.closest('li[data-p]'), el = pt(); if (el) el.setAttribute('data-focus', li ? li.getAttribute('data-p') : ''); };
+    var setFocus = function (p) { var el = pt(); if (el) el.setAttribute('data-focus', p); };
+    var focus = function (e) { var b = e.target.closest && e.target.closest('[data-p]'); setFocus(b ? b.getAttribute('data-p') : ''); };
     projects.addEventListener('mouseover', focus);
     projects.addEventListener('focusin', focus);
-    projects.addEventListener('mouseleave', function () { var el = pt(); if (el) el.setAttribute('data-focus', ''); });
-    projects.addEventListener('focusout', function (e) { if (!projects.contains(e.relatedTarget)) { var el = pt(); if (el) el.setAttribute('data-focus', ''); } });
+    projects.addEventListener('mouseleave', function () { setFocus(''); });
+    projects.addEventListener('focusout', function (e) { if (!projects.contains(e.relatedTarget)) setFocus(''); });
+  }
+  // … and back: a click on a label in the painting → its project.
+  // The labels' boxes [x, y, w, h] in the painting's own units (viewBox 0 90 816 1398, "slice"); the 3D draws them in
+  // the same place on a canvas, so the click is matched here rather than on an element.
+  var LABELS = { pages: [34, 846, 291, 30], orrery: [520, 604, 291, 30], vortex: [528, 1040, 268, 30], kouji: [462, 1196, 314, 30] };
+  function labelAt(cx, cy) {
+    var el = pt(), r = skyImg.getBoundingClientRect(), k = Math.max(r.width / 816, r.height / 1398);
+    var x = (cx - r.left - r.width / 2) / k + 408, y = (cy - r.top - r.height / 2) / k + 789, pad = 8;
+    for (var n in LABELS) {
+      var b = LABELS[n];
+      if (x < b[0] - pad || x > b[0] + b[2] + pad || y < b[1] - pad || y > b[1] + b[3] + pad) continue;
+      // the labels come and go: a faded one is just painting
+      var lab = el.querySelector('.lab-' + n);
+      if (lab && parseFloat(getComputedStyle(lab).opacity) > .5) return n;
+    }
+    return '';
+  }
+  function showProject(n) {
+    var row = projects && projects.querySelector('[data-p="' + n + '"]');
+    if (!row) return;
+    row.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    row.classList.remove('is-found'); void row.offsetWidth; row.classList.add('is-found');
+    setTimeout(function () { row.classList.remove('is-found'); }, 1800);
+  }
+  // the featured project's orbits turn only while they can be seen
+  var orbits = document.querySelector('[data-orbits]');
+  if (orbits && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { orbits.classList.toggle('is-live', es[es.length - 1].isIntersecting); }).observe(orbits);
   }
 
   /* ---------- cursor trail ---------- */
@@ -679,7 +711,7 @@
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     host.innerHTML = posts.slice(0, 6).map(function (p) {
       var month = new Date(p.date + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-      return '<li><a class="post-row" href="' + window.SITE_LINKS.blogs(p.slug) + '">' + esc(p.title) + '</a><span class="meta">' + month + '</span></li>';
+      return '<li data-row-link><a class="post-row" href="' + window.SITE_LINKS.blogs(p.slug) + '">' + esc(p.title) + '</a><span class="meta">' + month + '</span></li>';
     }).join('');
     document.getElementById('writing').hidden = false;
   })();
